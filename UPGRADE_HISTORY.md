@@ -422,3 +422,15 @@ None. Callers must already handle `null`; those that did not (`$item->…` on th
 ### Verification
 
 `php -l` clean; PHPStan: no error in the file; Unit suite 82 tests passing. In the NFDI4Culture portal, `/resources/registry.html` renders again (HTTP 200) while the index still lists the deleted relation.
+
+## 2026-11-12 — `Iri` model mapped in `Classes.php` (backport from `12.4`)
+
+`ItemMappingService::map()` finds the model class for a `tablename_uid` reference only through the `tableName` entries of the `Configuration/Extbase/Persistence/Classes.php` files of all active packages; it does not fall back to Extbase's table-name convention. This extension's own `Classes.php` declared only `IriNamespace`, so in a project without its own mapping, references to `tx_lod_domain_model_iri` were not mapped to `Iri` models. Commit `a2ebd46` (linnaea, 2026-10-01) on `12.4` adds the mapping; it was cherry-picked unchanged onto `13.4` as `3265a20` (`git cherry-pick -x`). The other seven `12.4`-only commits of that time already have counterparts on `13.4`.
+
+### Required changes in consuming projects
+
+None. A project that maps `Digicademy\Lod\Domain\Model\Iri` itself (as the NFDI4Culture portal does) defines the same key with the same value, so its result is unchanged. A project that maps its own `Iri` subclass to `tx_lod_domain_model_iri` keeps getting that subclass as long as its extension loads after EXT:lod, because `map()` takes the last matching entry and the files are merged in package order.
+
+### Verification
+
+`php -l` clean; Unit suite 82 tests passing; PHPStan 10 errors, all in `Classes/`, which the commit does not touch (`Classes.php` is outside the configured `paths`). In the NFDI4Culture portal, eleven pages were fetched with the previous and the new `Classes.php` and compared after normalising `cHash` values and nonces: IRI resources in HTML, Turtle and JSON-LD, services, a service detail page, governance, partners and an event detail page answer 200 and are byte-identical; `/resources/registry.html` and `/about-us/people.html` answered 500 in both runs because the search engine was not running (`Connection refused [host=search, port=9306]`), unrelated to this change.
