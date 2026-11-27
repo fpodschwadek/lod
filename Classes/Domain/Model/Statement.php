@@ -44,21 +44,36 @@ class Statement extends AbstractEntity
     /**
      * subject
      *
+     * Extbase maps the raw group field value (@var, the only tag it reads); the
+     * AfterObjectThawedEvent listener (ItemMappingService::mapItem()) then replaces a
+     * non-empty value with the referenced domain object, or null if it cannot be resolved.
+     *
      * @var string
+     * @phpstan-var string|object|null
      */
     protected $subject;
 
     /**
      * predicate
      *
+     * Extbase maps the raw group field value (@var, the only tag it reads); the
+     * AfterObjectThawedEvent listener (ItemMappingService::mapItem()) then replaces a
+     * non-empty value with the referenced domain object, or null if it cannot be resolved.
+     *
      * @var string
+     * @phpstan-var string|object|null
      */
     protected $predicate;
 
     /**
      * object
      *
+     * Extbase maps the raw group field value (@var, the only tag it reads); the
+     * AfterObjectThawedEvent listener (ItemMappingService::mapItem()) then replaces a
+     * non-empty value with the referenced domain object, or null if it cannot be resolved.
+     *
      * @var string
+     * @phpstan-var string|object|null
      */
     protected $object;
 
@@ -107,7 +122,7 @@ class Statement extends AbstractEntity
     /**
      * Returns the subject
      *
-     * @return string
+     * @return string|object|null The raw value, or the domain object it was mapped to
      */
     public function getSubject()
     {
@@ -126,7 +141,7 @@ class Statement extends AbstractEntity
 
     /**
      * Returns the predicate
-     * @return string
+     * @return string|object|null The raw value, or the domain object it was mapped to
      */
     public function getPredicate()
     {
@@ -146,7 +161,7 @@ class Statement extends AbstractEntity
     /**
      * Returns the object
      *
-     * @return string
+     * @return string|object|null The raw value, or the domain object it was mapped to
      */
     public function getObject()
     {

@@ -8,3 +8,15 @@ parameters:
 		# The're not registered by PHPStan, but they're there.
 		# (Funny enough, recent docs also don't say anything about these.)
 		- "#Constant LF not found.#"
+		# EasyRdf is only suggested by lod (composer.json "suggest"); applications that use
+		# the converter ViewHelper install it, others (e.g. PKF) do not.
+		-
+			message: '#^Call to static method \w+\(\) on an unknown class EasyRdf\\RdfNamespace\.$#'
+			path: Classes/ViewHelpers/EasyRdfConverterViewHelper.php
+			count: 3
+		# Not used by lod itself, but by the domain models of other applications
+		# (e.g. NFDI4Culture's culture_portal).
+		-
+			message: '#^Trait Digicademy\\Lod\\Domain\\Model\\Traits\\IriTrait is used zero times and is not analysed\.$#'
+			path: Classes/Domain/Model/Traits/IriTrait.php
+			count: 1

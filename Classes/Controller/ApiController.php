@@ -289,7 +289,9 @@ class ApiController extends ActionController
         }
 
         // fetch resources (possibly from a specific graph)
-        $resources = $this->iriRepository->$findMethod($arguments, $this->settings)
+        $resources = ($findMethod === 'findByArguments'
+                ? $this->iriRepository->findByArguments($arguments, $this->settings)
+                : $this->iriRepository->findAll())
             ->getQuery()
             ->setOffset($offset)
             ->setLimit($limit)

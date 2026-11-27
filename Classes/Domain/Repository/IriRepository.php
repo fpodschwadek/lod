@@ -37,6 +37,9 @@ use TYPO3\CMS\Extbase\Persistence\{
     Repository
 };
 
+/**
+ * @extends Repository<\Digicademy\Lod\Domain\Model\Iri>
+ */
 class IriRepository extends Repository
 {
     protected $defaultOrderings = [
@@ -60,7 +63,7 @@ class IriRepository extends Repository
      * @param string $action
      * @param array $additionalPids
      *
-     * @return object|null;
+     * @return \Digicademy\Lod\Domain\Model\Iri|null
      */
     public function findByValue(
         string $value,
